@@ -56,7 +56,7 @@ npx expo install @braze/expo-plugin
 In your `app.json`, add the Braze Expo Plugin. You can provide the following configuration options:
 
 | Method                                        | Type    | Description                                                                                                                                              |
-| --------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| --------------------------------------------- | ------- |----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `androidApiKey`                               | string  | Required. The [API key]({{site.baseurl}}/api/identifier_types/) for your Android application, located in your Braze dashboard under **Manage Settings**. |
 | `iosApiKey`                                   | string  | Required. The [API key]({{site.baseurl}}/api/identifier_types/) for your iOS application, located in your Braze dashboard under **Manage Settings**.     |
 | `baseUrl`                                     | string  | Required. The [SDK endpoint]({{site.baseurl}}/api/basics/#endpoints) for your application, located in your Braze dashboard under **Manage Settings**.    |
@@ -80,7 +80,8 @@ In your `app.json`, add the Braze Expo Plugin. You can provide the following con
 | `enableBrazeIosRichPush`                      | boolean | iOS only. Whether to enable rich push features for iOS.                                                                                                  |
 | `enableBrazeIosPushStories`                   | boolean | iOS only. Whether to enable Braze Push Stories for iOS.                                                                                                  |
 | `iosPushStoryAppGroup`                        | string  | iOS only. The app group used for iOS Push Stories.                                                                                                       |
-| `iosUseUUIDAsDeviceId`                        | boolean | iOS only. Whether the device ID will use a randomly generated UUID.                                                                                       |
+| `iosUseUUIDAsDeviceId`                        | boolean | iOS only. Whether the device ID will use a randomly generated UUID.                                                                                      |
+| `iosForwardUniversalLinks`                    | boolean | iOS only. Whether the SDK should automatically recognize and forward universal links to the system methods.                                              |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 role="presentation" }
 
 Example configuration:
@@ -113,9 +114,11 @@ Example configuration:
           "androidNotificationSmallIcon": "@drawable/custom_app_small_icon",
           "iosRequestPushPermissionsAutomatically": false,
           "enableBrazeIosPushStories": true,
-          "iosPushStoryAppGroup": "group.com.example.myapp.PushStories"
+          "iosPushStoryAppGroup": "group.com.example.myapp.PushStories",
+          "iosUseUUIDAsDeviceId": false,
+          "iosForwardUniversalLinks": true
         }
-      ],
+      ]
     ]
   }
 }
